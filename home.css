@@ -1,0 +1,183 @@
+*{
+    margin: 0;
+    padding:0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.content{
+    width: 100%;
+    min-height: 100vh;
+    background:whitesmoke;
+    padding-left: 8%;
+    padding-right: 8%;
+    box-sizing: border-box;
+    color:#fff;
+    overflow: hidden;
+}
+.circle{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fcb900;
+    clip-path: circle(305px at left -250px);
+}
+.circle1{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: #fcb900;
+    clip-path: circle(305px at right -250px);  
+}
+.logo{
+    width:60px;
+    height:60px;
+}
+nav{
+    display: flex;
+    align-items: center;
+    padding: 30px 0;
+}
+nav ul{
+    flex:1;
+    text-align: right;
+}
+nav ul li{
+    display:inline-block;
+    list-style: none;
+    margin: 0 15px;
+}
+a{
+    text-decoration: none;
+    color: black;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.content ul li a:hover{
+    color:#fff;
+    transition: .5s to right ease-in;
+    background: #fcb900;
+    border: 2px solid #fcb900;
+    border-radius:2px ;
+}
+.row{
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 10%;
+    justify-content:space-between;
+}
+.col-1{
+    flex-basis:40%;
+    min-width: 300px;
+    margin-bottom: 30px;
+    color: black;
+}
+.col-1 h1{
+    font-size:40px;
+    font-weight: 600px;
+}
+.col-2{
+    flex-basis:50%;
+    min-width: 300px;
+    margin-bottom: 30px;
+    position: relative;
+}
+.element{
+    animation:move 1.5s forwards;
+}
+.element0{
+    top:0;
+    left:0;
+    animation: move 5.5s linear infinite;
+}
+.element1{
+    bottom: 0;
+    right: 0;
+    animation: move 5.5s linear infinite;
+}
+@keyframes move{
+    0%{
+        transform: translate(-15px,0px);
+    }
+    50%{
+        transform: translate(0px,-15px);
+    }
+}
+footer{
+    background-color:#CC3300;
+    height: 50px;
+}
+footer p{
+    text-align: center;
+    padding-top:10px;
+}
+span{
+    color: #CC3300;
+}
+
+.checkbtn{
+    display:none;
+    font-size: 25px;
+}
+#check{
+    z-index: 3;
+    display: none;
+}
+@media (max-width:992PX){
+    .logo{
+        font-size:30px;
+        padding-left:50px;
+    }
+    nav ul li a{
+        font-size: 16px;
+        text-transform: uppercase;
+        text-align: center;
+    }
+}
+@media (max-width:768px){
+    .checkbtn{
+        display:block;
+        float:right;
+        font-size: 30px;
+        color: black;
+        right: 0%;
+        padding-left:60vh;
+    }
+    ul{
+        position: fixed;
+        width:100%;
+        height:100%;
+        background:#CC3300;
+        top: 80px;
+        left: -800px;
+        text-align: center;
+        transition: all 0.5s;
+    }
+    nav ul li{
+        display: block;
+        margin: 50px 0;
+        line-height:30px;
+        text-align: center;
+    }
+    nav ul li a{
+        font-size: 20px;
+    }
+    #check:checked ~ ul{
+        left: 0;
+    }
+    
+}
+
+
+
+ 
+    font-family: Aclonica;
+    line-height: 45.33px;
+    width: 581px;
+    height: 58px;
+    top: 261px;
+    padding-right: 25px;
+    

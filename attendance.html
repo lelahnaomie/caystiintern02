@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance System</title>
+  <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+  <h1 id="date-display"></h1>
+  <form>
+    <label for="name">Name:</label>
+    <input type="text" id="name" required>
+    <br>
+    <label for="timeIn">Time In:</label>
+    <input type="time" id="timeIn" required>
+    <br>
+    <label for="timeOut">Time Out:</label>
+    <input type="time" id="timeOut" required>
+    <br>
+    <button type="button" onclick="saveAttendance()">Save Attendance</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Time In</th>
+        <th>Time Out</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="attendanceTableBody">
+
+    </tbody>
+  </table>
+
+  <script src="attendance.js"></script>
+</body>
+</html>

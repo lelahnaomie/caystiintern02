@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List with History</title>
+  <style>
+    .completed {
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <button onclick="addTask()">Add Task</button>
+  <ul id="taskList"></ul>
+
+  <h2>Task History</h2>
+  <button onclick="showHistory()">Check Your History</button>
+  <ul id="taskHistory"></ul>
+
+  <script>
+    var tasks = [];
+    var completedTasks = [];
+
+    // Load task history from local storage
+    function loadTaskHistory() {
+      var storedTasks = localStorage.getItem("tasks");
+      var storedCompletedTasks = localStorage.getItem("completedTasks");
+
+      if (storedTasks) {
+        tasks = JSON.parse(storedTasks);
+      }
+
+      if (storedCompletedTasks) {
+        completedTasks = JSON.parse(storedCompletedTasks);
+      }
+    }
+
+    // Save task history to local storage
+    function saveTaskHistory() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      localStorage.setItem("completedTasks", JSON.stringify(completedTasks));
+    }
+
+    // Add a new task
+    function addTask() {
+      var taskInput = document.getElementById("taskInput");
+      var taskList = document.getElementById("taskList");
+      var taskHistory = document.getElementById("taskHistory");
+
+      var task = taskInput.value;
+      if (task.trim() !== "") {
+        tasks.push(task);
+
+        var li = document.createElement("li");
+        li.textContent = task;
+        li.onclick = function() {
+          markAsCompleted(this);
+        };
+
+        taskList.appendChild(li);
+        taskInput.value = "";
+
+        saveTaskHistory();
+      }
+    }
+
+    // Mark a task as completed or not completed
+    function markAsCompleted(taskItem) {
+      taskItem.classList.toggle("completed");
+
+      var taskIndex = tasks.indexOf(taskItem.textContent);
+      if (taskIndex !== -1) {
+        tasks.splice(taskIndex, 1);
+        completedTasks.push(taskItem.textContent);
+      } else {
+        var completedIndex = completedTasks.indexOf(taskItem.textContent);
+        if (completedIndex !== -1) {
+          completedTasks.splice(completedIndex, 1);
+          tasks.push(taskItem.textContent);
+        }
+      }
+
+      saveTaskHistory();
+    }
+
+    // Show the task history
+    function showHistory() {
+      var taskHistory = document.getElementById("taskHistory");
+
+      // Clear task history
+      taskHistory.innerHTML = "";
+
+      // Display the task history
+      for (var i = 0; i < completedTasks.length; i++) {
+        var historyItem = document.createElement("li");
+        historyItem.textContent = completedTasks[i];
+        taskHistory.appendChild(historyItem);
+      }
+    }
+
+    // Load task history when the page is loaded
+    window.onload = function() {
+      loadTaskHistory();
+      showHistory();
+    };
+  </script>
+</body>
+</html>
